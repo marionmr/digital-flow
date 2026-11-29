@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIGITAL FLOW – Web design pentru afaceri locale din România</title>
+<meta name="description" content="DIGITAL FLOW creează site-uri web premium pentru restaurante, saloane, barbershop-uri, studiouri auto și alte afaceri locale din România. Pachete de la 699 RON.">
+<meta property="og:title" content="DIGITAL FLOW – Construim experiențe digitale">
+<meta property="og:description" content="Site-uri de prezentare, landing pages și mentenanță pentru afaceri locale.">
+<meta property="og:locale" content="ro_RO">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#080808;--bg2:#111111;--gold:#C9A45C;--white:#F5F5F5;--muted:#999999;--line:rgba(201,164,92,.25);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px;height:auto}
+body{background:var(--bg);color:var(--white);font-family:'Inter',system-ui,sans-serif;font-weight:300;margin:0;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:112px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:all .35s;border:1px solid var(--gold);cursor:pointer;text-decoration:none}
+.btn-gold{background:var(--gold);color:#080808}.btn-gold:hover{background:var(--white);border-color:var(--white)}
+.btn-line{color:var(--gold);background:transparent}.btn-line:hover{background:var(--gold);color:#080808}
+.btn svg{transition:transform .35s}.btn:hover svg{transform:translateX(4px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.navlink{position:relative;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;padding:6px 0}
+.navlink:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s}
+.navlink:hover:after{width:100%}
+.svc{border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:64px 1fr;gap:16px;transition:padding .4s}
+.svc:hover{padding-left:12px}.svc:hover h3{color:var(--gold)}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid #333;color:var(--white);padding:14px 0;font:inherit;font-size:1rem;border-radius:0}
+.field:focus{border-color:var(--gold);outline:none}
+select.field option{background:#111}
+.err{color:#e8a0a0;font-size:.8rem;margin-top:6px}
+.plan{border:1px solid #262626;background:var(--bg2);padding:40px 32px;position:relative}
+.plan.hl{border-color:var(--gold);background:#15120c}
+@media(max-width:768px){section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;background:var(--gold);width:calc(var(--p,0)*100%)}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.ln{display:block;overflow:hidden;padding-bottom:.1em}.ln>span{display:block;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+.fi{animation:fade 1s both}.float{animation:fl 9s ease-in-out infinite}
+.mock{container-type:inline-size}
+.scene{position:absolute;right:0;top:9cqw;bottom:0;width:54%;overflow:hidden}.scene svg{width:100%;height:100%;display:block;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .scene svg{transform:scale(1.07)}
+.srow{position:relative;display:grid;grid-template-columns:44px 1fr;gap:8px 16px;padding:28px 0;border-top:1px solid #262626;transition:background .5s,padding .5s}
+.srow:after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.srow:hover:after,.srow:focus-visible:after{transform:scaleX(1)}
+.srow:hover{background:rgba(201,164,92,.04);padding-left:16px;padding-right:16px}
+.srow h3{transition:color .4s,transform .5s}.srow:hover h3{color:var(--gold);transform:translateX(8px)}
+.srow-p{grid-column:2}
+@media(min-width:768px){.srow{grid-template-columns:72px 1.2fr 1fr 32px;align-items:center;gap:24px}.srow-p{grid-column:auto}.srow:nth-child(even){margin-left:clamp(0px,7vw,110px)}}
+.panel{border:1px solid var(--line);background:var(--bg);padding:clamp(24px,4vw,48px)}
+.tl{border-left:1px solid var(--line);margin-left:14px}.tl>div{position:relative;padding:0 0 40px 40px}.tl>div:before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.plan{transition:transform .5s,border-color .5s}.plan:hover{transform:translateY(-6px)}
+.plan.hl{box-shadow:0 0 0 1px var(--gold),0 40px 90px rgba(201,164,92,.14)}
+@media(min-width:768px){.plan.hl{margin-top:-28px;margin-bottom:-28px}}
+@media(prefers-reduced-motion:reduce){.fi,.ln>span,.float{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef} = React;
+
+const P = {
+  arrow:"M5 12h14M13 6l6 6-6 6", menu:"M4 7h16M4 12h16M4 17h16", x:"M6 6l12 12M18 6L6 18",
+  check:"M5 12l5 5 9-10", globe:"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  page:"M6 3h9l4 4v14H6zM14 3v5h5", phone:"M7 3h3l2 5-2 1.5a11 11 0 005 5L16 12l5 2v3a3 3 0 01-3 3A15 15 0 013 6a3 3 0 014-3z",
+  chat:"M4 5h16v11H9l-5 4z", mail:"M3 6h18v12H3zM3 7l9 7 9-7", tool:"M14 6a4 4 0 005 5l-9 9a2 2 0 01-3-3l9-9z"
+};
+const Icon = ({n,s=20,c=""}) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={c} aria-hidden="true"><path d={P[n]}/></svg>
+);
+
+function useReveal(){
+  useEffect(()=>{
+    const els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    els.forEach(e=>io.observe(e));
+    return ()=>io.disconnect();
+  },[]);
+}
+
+const LINKS=[["Servicii","servicii"],["Portofoliu","portofoliu"],["Prețuri","preturi"],["Despre","despre"],["Contact","contact"]];
+
+const Logo = () => (
+  <a href="#acasa" className="flex items-center gap-3" style={{textDecoration:"none",color:"inherit"}} aria-label="DIGITAL FLOW – acasă">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="29" height="29" stroke="#C9A45C"/><path d="M7 21c4-10 8-10 12-4s4 2 4-2" stroke="#C9A45C" strokeWidth="1.5" fill="none"/></svg>
+    <span style={{letterSpacing:".3em",fontSize:".82rem",fontWeight:500}}>DIGITAL <span className="gold">FLOW</span></span>
+  </a>
+);
+
+function Nav(){
+  const [open,setOpen]=useState(false);
+  const [solid,setSolid]=useState(false);
+  useEffect(()=>{const f=()=>setSolid(window.scrollY>40);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f);},[]);
+  useEffect(()=>{document.body.style.overflow=open?'hidden':'';},[open]);
+  return (
+    <header style={{position:"fixed",top:0,left:0,right:0,zIndex:50,paddingTop:"env(safe-area-inset-top,0px)",background:solid||open?"rgba(8,8,8,.94)":"transparent",backdropFilter:solid?"blur(12px)":"none",borderBottom:solid?"1px solid var(--line)":"1px solid transparent",transition:"all .4s"}}>
+      <div className="progress" aria-hidden="true"/>
+      <div className="wrap flex items-center justify-between" style={{height:76}}>
+        <Logo/>
+        <nav className="hidden md:flex items-center gap-10" aria-label="Principal">
+          {LINKS.map(([l,id])=><a key={id} href={"#"+id} className="navlink">{l}</a>)}
+        </nav>
+        <a href="#contact" className="btn btn-line hidden md:inline-flex" style={{padding:"12px 22px"}}>Cere ofertă</a>
+        <button className="md:hidden" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label={open?"Închide meniul":"Deschide meniul"} style={{background:"none",border:0,color:"var(--white)",padding:8}}>
+          <Icon n={open?"x":"menu"} s={26}/>
+        </button>
+      </div>
+      {open && (
+        <nav className="md:hidden wrap" aria-label="Mobil" style={{height:"calc(100vh - 76px)",paddingTop:32}}>
+          {LINKS.map(([l,id],i)=>(
+            <a key={id} href={"#"+id} onClick={()=>setOpen(false)} className="serif block" style={{fontSize:"2.6rem",padding:"10px 0",borderBottom:"1px solid #1c1c1c",color:"var(--white)",textDecoration:"none"}}>
+              <span className="gold" style={{fontSize:".75rem",marginRight:14,fontFamily:"Inter"}}>0{i+1}</span>{l}
+            </a>
+          ))}
+          <a href="#contact" onClick={()=>setOpen(false)} className="btn btn-gold" style={{marginTop:32}}>Cere ofertă</a>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Hero(){
+  const L=(t,d)=><span className="ln"><span style={{animationDelay:d+"s"}}>{t}</span></span>;
+  const box={position:"absolute",boxShadow:"0 30px 70px rgba(0,0,0,.65)"};
+  return (
+    <section id="acasa" style={{paddingTop:128,paddingBottom:0,position:"relative",overflow:"hidden"}}>
+      <svg aria-hidden="true" viewBox="0 0 800 800" style={{position:"absolute",right:"-18%",top:"-6%",width:"min(90vw,900px)",opacity:.55}} fill="none" stroke="#C9A45C" strokeOpacity=".28">
+        {[380,300,220,140].map(r=><circle key={r} cx="400" cy="400" r={r}/>)}<path d="M0 400h800M400 0v800" strokeOpacity=".12"/>
+      </svg>
+      <div className="wrap" style={{position:"relative"}}>
+        <div className="grid lg:grid-cols-12 gap-14 items-center">
+          <div className="lg:col-span-7">
+            <p className="eyebrow fi" style={{animationDelay:".1s"}}>Studio web · Afaceri locale · România</p>
+            <h1 className="serif" aria-label="Construim experiențe digitale care transformă afaceri." style={{fontSize:"clamp(3.1rem,9vw,8.2rem)",lineHeight:.93,margin:"28px 0 0"}}>
+              {L("Construim ",.15)}{L(<>experiențe <em className="gold">digitale</em> </>,.27)}{L("care transformă ",.39)}{L("afaceri.",.51)}
+            </h1>
+            <p className="fi muted" style={{maxWidth:520,marginTop:36,fontSize:"1.08rem",lineHeight:1.75,animationDelay:".8s"}}>
+              DIGITAL FLOW ajută afacerile locale din România să aibă o prezență online profesională: site-uri clare, rapide și elegante, care îți aduc clienți prin telefon, WhatsApp sau formular.
+            </p>
+            <div className="fi flex flex-wrap gap-4" style={{marginTop:40,animationDelay:".95s"}}>
+              <a href="#contact" className="btn btn-gold">Începe proiectul <Icon n="arrow" s={16}/></a>
+              <a href="#portofoliu" className="btn btn-line">Vezi demonstrațiile</a>
+            </div>
+          </div>
+          <div className="lg:col-span-5 fi" aria-hidden="true" style={{animationDelay:".5s"}}>
+            <div style={{position:"relative",aspectRatio:"1/1.05",maxWidth:520,margin:"0 auto",transform:"translateY(calc(var(--sy,0)*-.04px))"}}>
+              <div className="float" style={{...box,top:0,right:0,width:"80%"}}><Mock kind="vero"/></div>
+              <div className="float" style={{...box,top:"31%",left:0,width:"80%",animationDelay:"-3s"}}><Mock kind="noir"/></div>
+              <div className="float" style={{...box,bottom:0,right:"4%",width:"68%",animationDelay:"-6s"}}><Mock kind="aurelia"/></div>
+            </div>
+            <p style={{textAlign:"center",fontSize:".66rem",letterSpacing:".24em",color:"var(--muted)",margin:"20px 0 0"}}>DIRECȚII DE DESIGN DEMONSTRATIVE</p>
+          </div>
+        </div>
+        <div className="fi grid sm:grid-cols-3" style={{marginTop:88,borderTop:"1px solid var(--line)",animationDelay:"1.1s"}}>
+          {[["Responsive","Perfect pe telefon, tabletă și desktop"],["Contact direct","WhatsApp, telefon și formular"],["De la 699 RON","Pachete clare, fără surprize"]].map(([a,b],i)=>(
+            <div key={a} style={{padding:"28px 0",paddingLeft:i?"clamp(0px,3vw,40px)":0,borderLeft:i?"1px solid var(--line)":0}} className={i?"sm:border-l":""}>
+              <p className="serif gold" style={{fontSize:"1.9rem",margin:0}}>{a}</p><p className="muted" style={{margin:"4px 0 0",fontSize:".9rem"}}>{b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SERVICES=[
+  ["globe","Dezvoltare site web","Site de prezentare complet, construit pe nevoile afacerii: structură clară, design coerent, încărcare rapidă."],
+  ["page","Landing pages","O singură pagină, un singur scop: promovarea unui serviciu sau a unei oferte, cu apel la acțiune evident."],
+  ["phone","Design responsive","Aspect impecabil pe orice ecran, pentru că mulți clienți locali te caută de pe telefon."],
+  ["chat","Integrare WhatsApp","Buton direct către conversație, ca vizitatorii să îți poată scrie dintr-o atingere."],
+  ["mail","Formulare de contact","Formulare simple și validate, pregătite pentru conectarea la adresa ta de e-mail."],
+  ["tool","Mentenanță","Verificări periodice, mici actualizări de conținut și suport tehnic de bază după lansare."]
+];
+function Services(){
+  return (
+    <section id="servicii" style={{background:"var(--bg2)"}}>
+      <div className="wrap">
+        <div className="grid lg:grid-cols-12 gap-8 items-end" style={{marginBottom:72}}>
+          <div className="lg:col-span-8"><p className="eyebrow reveal">01 — Servicii</p>
+            <h2 className="serif reveal" style={{fontSize:"clamp(2.5rem,6vw,5.4rem)",lineHeight:.98,margin:"24px 0 0"}}>Șase servicii, un singur scop: <em className="gold">să fii găsit.</em></h2></div>
+          <p className="muted reveal lg:col-span-4" style={{lineHeight:1.75,margin:0}}>Fără complicații tehnice și fără pachete umflate. Doar ce contează pentru o afacere locală.</p>
+        </div>
+        <div style={{borderBottom:"1px solid #262626"}}>
+          {SERVICES.map(([ic,t,d],i)=>(
+            <div className="srow reveal" key={t} tabIndex={0}>
+              <span className="serif gold" style={{fontSize:"1.4rem"}}>0{i+1}</span>
+              <h3 className="serif" style={{fontSize:"clamp(2rem,4.6vw,3.8rem)",lineHeight:1,margin:0}}>{t}</h3>
+              <p className="muted srow-p" style={{margin:0,lineHeight:1.65}}>{d}</p>
+              <Icon n={ic} s={26} c="gold hidden md:block"/>
+            </div>
+          ))}
+        </div>
+        <div className="reveal flex flex-wrap items-center justify-between gap-6" style={{marginTop:48}}>
+          <p className="serif" style={{fontSize:"1.7rem",margin:0}}>Nu știi ce ți se potrivește? <span className="gold">Hai să discutăm.</span></p>
+          <a href="#contact" className="btn btn-line">Cere o ofertă <Icon n="arrow" s={16}/></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const THEME={
+  noir:{bg:"#0b0b0e",fg:"#EDEDED",ac:"#C9A45C",name:"NOIR",sub:"Detail Studio",cta:"Rezervă detailing",nav:"Servicii · Galerie · Contact",ff:"Inter,sans-serif",w:600,ls:".1em"},
+  aurelia:{bg:"#EBDDD3",fg:"#2b1e1b",ac:"#A06A52",name:"Aurelia",sub:"Beauty Studio",cta:"Programează-te",nav:"Tratamente · Echipă · Contact",ff:"'Cormorant Garamond',serif",w:400,ls:"-.02em"},
+  vero:{bg:"#16241d",fg:"#F2ECDD",ac:"#D98B62",name:"Vero",sub:"Restaurant modern",cta:"Rezervă o masă",nav:"Meniu · Povestea · Contact",ff:"'Cormorant Garamond',serif",w:400,ls:"-.02em"}
+};
+const SCENE={
+  noir:<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2c2c35"/><stop offset="1" stopColor="#0b0b0e"/></linearGradient></defs><rect width="300" height="300" fill="url(#gn)"/><path d="M-20 70L320 10M-20 105L320 45M-20 140L320 85" stroke="#C9A45C" strokeOpacity=".35"/><path d="M0 222h300" stroke="#C9A45C" strokeOpacity=".5"/><path d="M14 218c4-34 22-42 54-46l38-28c24-13 78-13 106 0l34 26c30 5 44 18 46 48z" fill="#141418" stroke="#C9A45C" strokeWidth="1.4"/><path d="M112 150l24-12h70l28 22h-90z" fill="#23232b"/><circle cx="82" cy="220" r="24" fill="#0b0b0e" stroke="#C9A45C" strokeWidth="1.4"/><circle cx="244" cy="220" r="24" fill="#0b0b0e" stroke="#C9A45C" strokeWidth="1.4"/><circle cx="82" cy="220" r="9" fill="#C9A45C" opacity=".7"/><circle cx="244" cy="220" r="9" fill="#C9A45C" opacity=".7"/></svg>,
+  aurelia:<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C58E73"/><stop offset="1" stopColor="#8E5A44"/></linearGradient></defs><rect width="300" height="300" fill="#E2CFC3"/><circle cx="222" cy="72" r="30" fill="#EBDDD3"/><path d="M60 300V150a90 90 0 0 1 180 0V300z" fill="url(#ga)"/><path d="M88 300V154a62 62 0 0 1 124 0V300" fill="none" stroke="#EBDDD3" strokeOpacity=".7"/><g fill="#EBDDD3" opacity=".85"><ellipse cx="40" cy="250" rx="9" ry="34" transform="rotate(-20 40 250)"/><ellipse cx="262" cy="244" rx="9" ry="38" transform="rotate(22 262 244)"/><ellipse cx="278" cy="262" rx="7" ry="28" transform="rotate(38 278 262)"/></g></svg>,
+  vero:<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#1b2e24"/><circle cx="150" cy="150" r="128" fill="none" stroke="#D98B62" strokeOpacity=".5"/><circle cx="150" cy="150" r="104" fill="#22392d" stroke="#F2ECDD" strokeOpacity=".25"/><circle cx="150" cy="150" r="64" fill="#D98B62" opacity=".92"/><circle cx="150" cy="150" r="64" fill="none" stroke="#16241d" strokeOpacity=".35" strokeWidth="6" strokeDasharray="2 12"/><g fill="#8fb08a"><ellipse cx="170" cy="132" rx="6" ry="16" transform="rotate(35 170 132)"/><ellipse cx="132" cy="172" rx="6" ry="14" transform="rotate(-50 132 172)"/></g><path d="M20 20l40 40M280 280l-40-40" stroke="#D98B62" strokeOpacity=".5"/></svg>
+};
+function Mock({kind}){
+  const T=THEME[kind];
+  return (
+    <div className="mock" aria-hidden="true" style={{background:T.bg,color:T.fg,aspectRatio:"16/10",position:"relative",overflow:"hidden",border:"1px solid rgba(255,255,255,.1)"}}>
+      <div style={{display:"flex",alignItems:"center",gap:"1.1cqw",padding:"1.5cqw 3cqw",borderBottom:"1px solid "+T.fg+"22",height:"8cqw",boxSizing:"border-box"}}>
+        {[0,1,2].map(i=><span key={i} style={{width:"1.2cqw",height:"1.2cqw",borderRadius:"50%",background:T.fg,opacity:.3}}/>)}
+        <span style={{marginLeft:"auto",fontSize:"1.7cqw",letterSpacing:".16em",opacity:.75}}>{T.nav.toUpperCase()}</span>
+      </div>
+      <div className="scene">{SCENE[kind]}</div>
+      <div style={{position:"absolute",left:"4.5cqw",bottom:"6cqw",maxWidth:"52%"}}>
+        <div style={{fontSize:"2cqw",letterSpacing:".26em",color:T.ac,textTransform:"uppercase",marginBottom:"1.6cqw"}}>{T.sub}</div>
+        <div style={{fontFamily:T.ff,fontSize:"15cqw",lineHeight:.9,fontWeight:T.w,letterSpacing:T.ls,fontStyle:kind==="aurelia"?"italic":"normal"}}>{T.name}</div>
+        <div style={{marginTop:"3.4cqw",display:"inline-block",border:"1px solid "+T.ac,color:kind==="aurelia"?T.fg:T.ac,fontSize:"1.9cqw",letterSpacing:".18em",textTransform:"uppercase",padding:"1.5cqw 2.8cqw"}}>{T.cta}</div>
+      </div>
+    </div>
+  );
+}
+const PROJECTS=[
+  ["noir","NOIR Detail Studio","Detailing auto premium","Direcție întunecată, cu accent metalic și ritm tehnic, pentru un studio care vinde precizie și rezultat vizibil.",["#0b0b0e","#C9A45C","#EDEDED"],"Inter"],
+  ["aurelia","AURELIA Beauty Studio","Salon de înfrumusețare de lux","Paletă caldă, forme arcuite și tipografie italică pentru un salon cu poziționare rafinată și feminină.",["#EBDDD3","#A06A52","#2b1e1b"],"Cormorant Garamond"],
+  ["vero","VERO Restaurant","Restaurant modern","Verde profund și accente terracotta: atmosferă intimă, meniu clar și rezervare la o atingere distanță.",["#16241d","#D98B62","#F2ECDD"],"Cormorant Garamond"]
+];
+function Portfolio(){
+  return (
+    <section id="portofoliu">
+      <div className="wrap">
+        <p className="eyebrow reveal">02 — Portofoliu</p>
+        <h2 className="serif reveal" style={{fontSize:"clamp(2.5rem,6vw,5.4rem)",lineHeight:.98,margin:"24px 0"}}>Trei identități, <em className="gold">trei direcții demonstrative.</em></h2>
+        <p className="reveal" style={{border:"1px solid var(--line)",padding:"14px 18px",color:"var(--gold)",fontSize:".85rem",maxWidth:720,lineHeight:1.6,margin:0}}>
+          Important: aceste proiecte sunt <strong>demonstrative și fictive</strong>, create pentru a ilustra stilul DIGITAL FLOW. Nu sunt clienți reali.
+        </p>
+        {PROJECTS.map(([k,n,s,d,sw,f],i)=>(
+          <article key={k} className="reveal grid md:grid-cols-12 gap-8 md:gap-14 items-center" style={{marginTop:i?"clamp(64px,9vw,112px)":64}}>
+            <div className={"md:col-span-8 proj "+(i%2?"md:order-2":"")} style={{boxShadow:"0 30px 80px rgba(0,0,0,.5)"}}><Mock kind={k}/></div>
+            <div className={"md:col-span-4 "+(i%2?"md:order-1":"")}>
+              <div className="flex items-center justify-between"><span className="serif gold" style={{fontSize:"3.4rem",lineHeight:1}}>0{i+1}</span>
+                <span style={{fontSize:".62rem",letterSpacing:".18em",border:"1px solid var(--gold)",color:"var(--gold)",padding:"4px 9px"}}>PROIECT DEMO</span></div>
+              <h3 className="serif" style={{fontSize:"2.2rem",lineHeight:1.05,margin:"16px 0 6px"}}>{n}</h3>
+              <p className="gold" style={{fontSize:".82rem",margin:"0 0 14px",letterSpacing:".05em"}}>{s}</p>
+              <p className="muted" style={{margin:0,lineHeight:1.7}}>{d}</p>
+              <div className="flex items-center gap-2" style={{marginTop:22,paddingTop:18,borderTop:"1px solid #222"}}>
+                {sw.map(c=><span key={c} title={c} style={{width:22,height:22,background:c,border:"1px solid #444"}}/>)}
+                <span className="muted" style={{fontSize:".78rem",marginLeft:10}}>{f}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const PLANS=[
+  {n:"START",p:"699",u:"RON",w:"Pentru un început profesionist",f:["Site de prezentare","Până la 3 secțiuni principale","Design responsive","Butoane de contact","SEO de bază"]},
+  {n:"BUSINESS",p:"999",u:"RON",w:"Pentru afaceri care vor clienți noi",f:["Până la 5 pagini","Design personalizat","Integrare WhatsApp","Formular de contact","SEO de bază","Design responsive"],hl:true},
+  {n:"CARE",p:"199",u:"RON / lună",w:"Serviciu lunar, după lansare",f:["Mentenanță tehnică de bază","Mici actualizări de conținut","Verificări periodice","Suport tehnic de bază"]}
+];
+function Pricing(){
+  return (
+    <section id="preturi" style={{background:"var(--bg2)"}}>
+      <div className="wrap">
+        <p className="eyebrow reveal">03 — Prețuri</p>
+        <h2 className="serif reveal" style={{fontSize:"clamp(2.5rem,6vw,5.4rem)",lineHeight:.98,margin:"24px 0 72px"}}>Trei pachete. <em className="gold">Fără surprize.</em></h2>
+        <div className="grid md:grid-cols-3 gap-6 items-stretch">
+          {PLANS.map((x,i)=>(
+            <div key={x.n} className={"plan reveal"+(x.hl?" hl":"")} style={{transitionDelay:i*120+"ms",padding:x.hl?"56px 32px 48px":"40px 32px",display:"flex",flexDirection:"column",order:x.hl?-1:0}}>
+              {x.hl && <span style={{position:"absolute",top:0,left:32,background:"var(--gold)",color:"#080808",fontSize:".65rem",letterSpacing:".2em",fontWeight:600,padding:"7px 14px"}}>RECOMANDAT</span>}
+              <p className="eyebrow" style={{margin:0}}>{x.n}</p>
+              <p className="muted" style={{margin:"8px 0 0",fontSize:".88rem"}}>{x.w}</p>
+              <div style={{margin:"24px 0 28px",paddingBottom:24,borderBottom:"1px solid #2a2a2a"}}><span className="serif" style={{fontSize:x.hl?"5.6rem":"4.6rem",lineHeight:1,color:x.hl?"var(--gold)":"var(--white)"}}>{x.p}</span><span className="muted" style={{fontSize:".9rem",marginLeft:8}}>{x.u}</span></div>
+              <ul style={{listStyle:"none",padding:0,margin:"0 0 36px",flex:1}}>
+                {x.f.map(f=><li key={f} className="flex gap-3" style={{padding:"8px 0",fontSize:".95rem"}}><Icon n="check" s={16} c="gold"/>{f}</li>)}
+              </ul>
+              <a href="#contact" className={"btn "+(x.hl?"btn-gold":"btn-line")} style={{width:"100%",justifyContent:"center"}}>Alege {x.n}</a>
+            </div>
+          ))}
+        </div>
+        <p className="muted reveal" style={{marginTop:40,fontSize:".85rem",textAlign:"center"}}>Prețurile sunt exprimate în RON. CARE este un serviciu lunar separat, pentru perioada de după lansare.</p>
+      </div>
+    </section>
+  );
+}
+
+const STEPS=[["Discuția","Aflăm ce face afacerea ta, cui se adresează și ce ar trebui să facă vizitatorul: să sune, să scrie pe WhatsApp sau să rezerve."],["Designul","Alegem direcția vizuală, tipografia și structura paginilor, potrivite cu identitatea afacerii tale."],["Construcția","Dezvoltăm site-ul responsive, cu butoane de contact, formular și SEO de bază, în funcție de pachet."],["Lansarea și suportul","Publicăm site-ul și, dacă dorești, rămânem alături prin pachetul CARE."]];
+const GET=["Site responsive pe telefon, tabletă și desktop","Design adaptat afacerii tale","Butoane de contact și integrare WhatsApp (BUSINESS)","Formular de contact (BUSINESS)","SEO de bază","Mentenanță lunară, opțional (CARE)"];
+const WHY=[["Prima impresie","Mulți clienți te evaluează online înainte să te sune sau să te viziteze."],["Mobilul contează","Căutările locale se fac des de pe telefon, deci site-ul trebuie să arate perfect acolo."],["Spațiul tău","Un site este locul în care afacerea ta se prezintă exact așa cum vrei tu."]];
+function About(){
+  return (
+    <section id="despre">
+      <div className="wrap">
+        <div className="grid lg:grid-cols-12 gap-14">
+          <div className="lg:col-span-5">
+            <p className="eyebrow reveal">04 — Despre</p>
+            <h2 className="serif reveal" style={{fontSize:"clamp(2.5rem,5.4vw,4.8rem)",lineHeight:1,margin:"24px 0 40px"}}>Un site bun nu este un lux. Este <em className="gold">prima ta vitrină.</em></h2>
+            {WHY.map(([t,d])=>(<div key={t} className="reveal" style={{borderTop:"1px solid var(--line)",padding:"20px 0"}}><h3 className="serif" style={{fontSize:"1.6rem",margin:"0 0 6px"}}>{t}</h3><p className="muted" style={{margin:0,lineHeight:1.65}}>{d}</p></div>))}
+          </div>
+          <div className="lg:col-span-7">
+            <p className="eyebrow reveal" style={{marginBottom:32}}>Cum lucrăm</p>
+            <div className="tl">
+              {STEPS.map(([t,d],i)=>(<div key={t} className="reveal"><span className="gold" style={{fontSize:".72rem",letterSpacing:".2em"}}>PASUL 0{i+1}</span><h3 className="serif" style={{fontSize:"2.2rem",margin:"6px 0 8px",lineHeight:1}}>{t}</h3><p className="muted" style={{margin:0,lineHeight:1.7,maxWidth:520}}>{d}</p></div>))}
+            </div>
+          </div>
+        </div>
+        <div className="panel reveal" style={{marginTop:56,background:"var(--bg2)"}}>
+          <div className="grid md:grid-cols-12 gap-8">
+            <h3 className="serif md:col-span-4" style={{fontSize:"2.4rem",margin:0,lineHeight:1}}>Ce primești <span className="gold">concret.</span></h3>
+            <ul className="md:col-span-8 grid sm:grid-cols-2 gap-x-10" style={{listStyle:"none",padding:0,margin:0}}>
+              {GET.map(g=><li key={g} className="flex gap-3" style={{padding:"10px 0",borderBottom:"1px solid #222",fontSize:".95rem"}}><Icon n="check" s={16} c="gold"/>{g}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SVC_OPTS=["Site de prezentare (START)","Site complet (BUSINESS)","Mentenanță (CARE)","Landing page","Altceva"];
+const F=({id,label,children,err,req=true})=>(
+  <div style={{marginBottom:28}}>
+    <label htmlFor={id} className="eyebrow" style={{color:"var(--muted)",fontSize:".66rem"}}>{label}{req?" *":""}</label>
+    {children}
+    {err&&<p className="err" id={id+"-e"} role="alert">{err}</p>}
+  </div>
+);
+function Contact(){
+  const [v,setV]=useState({name:"",biz:"",email:"",phone:"",service:"",msg:""});
+  const [e,setE]=useState({});
+  const [ok,setOk]=useState(false);
+  const set=k=>ev=>{setV({...v,[k]:ev.target.value});setOk(false);};
+  const validate=()=>{
+    const r={};
+    if(v.name.trim().length<2)r.name="Introduceți numele dumneavoastră.";
+    if(v.biz.trim().length<2)r.biz="Introduceți numele afacerii.";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()))r.email="Introduceți o adresă de e-mail validă.";
+    if(!/^(\+?40|0)?[\s.-]?7\d{2}[\s.-]?\d{3}[\s.-]?\d{3}$|^(\+?40|0)\d{9}$/.test(v.phone.replace(/\s/g,"")) && v.phone.replace(/\D/g,"").length<9)r.phone="Introduceți un număr de telefon valid (minimum 9 cifre).";
+    if(!v.service)r.service="Alegeți serviciul dorit.";
+    if(v.msg.trim().length<10)r.msg="Mesajul trebuie să aibă cel puțin 10 caractere.";
+    return r;
+  };
+  const submit=ev=>{ev.preventDefault();const r=validate();setE(r);setOk(Object.keys(r).length===0);};
+  const p=id=>({id,className:"field","aria-invalid":!!e[id],"aria-describedby":e[id]?id+"-e":undefined,value:v[id],onChange:set(id)});
+  return (
+    <section id="contact" style={{background:"var(--bg2)"}}>
+      <div className="wrap grid lg:grid-cols-12 gap-16">
+        <div className="lg:col-span-5">
+          <p className="eyebrow reveal">05 — Contact</p>
+          <h2 className="serif reveal" style={{fontSize:"clamp(2.5rem,5.4vw,4.8rem)",lineHeight:1,margin:"24px 0"}}>Hai să construim <em className="gold">împreună.</em></h2>
+          <p className="muted reveal" style={{lineHeight:1.75,maxWidth:420}}>Spune-ne pe scurt despre afacere și ce ai nevoie. Un singur formular, fără obligații.</p>
+          <div className="tl reveal" style={{marginTop:36}}>
+            {[["Descrii proiectul","Completezi formularul cu câteva detalii."],["Alegem pachetul","Stabilim împreună ce ți se potrivește."],["Începem","Trecem la design și construcție."]].map(([t,d])=>(<div key={t} style={{paddingBottom:24}}><p className="serif" style={{fontSize:"1.5rem",margin:0}}>{t}</p><p className="muted" style={{margin:"2px 0 0",fontSize:".9rem"}}>{d}</p></div>))}
+          </div>
+          <div className="reveal" style={{marginTop:16,fontSize:".9rem",lineHeight:1.9}}>
+            {[["mail","[adresă e-mail]"],["phone","[număr de telefon]"],["chat","[link WhatsApp]"]].map(([i,t])=><p key={t} className="muted flex items-center gap-3" style={{margin:0}}><Icon n={i} s={16} c="gold"/>{t}</p>)}
+          </div>
+          <div className="reveal" style={{marginTop:28,border:"1px solid var(--line)",padding:"16px 18px",fontSize:".85rem",lineHeight:1.65,color:"var(--gold)"}}>
+            Notă tehnică: formularul validează datele, dar <strong>nu este încă conectat la un backend</strong>. Nu trimite mesaje până la integrarea unui serviciu (de exemplu Formspree, EmailJS sau un API propriu).
+          </div>
+        </div>
+        <form className="lg:col-span-7 reveal panel" onSubmit={submit} noValidate aria-label="Formular de contact">
+          <div className="grid md:grid-cols-2 gap-x-10">
+            <F id="name" err={e.name} label="Nume"><input {...p("name")} autoComplete="name"/></F>
+            <F id="biz" err={e.biz} label="Numele afacerii"><input {...p("biz")} autoComplete="organization"/></F>
+            <F id="email" err={e.email} label="E-mail"><input {...p("email")} type="email" autoComplete="email"/></F>
+            <F id="phone" err={e.phone} label="Telefon"><input {...p("phone")} type="tel" autoComplete="tel"/></F>
+          </div>
+          <F id="service" err={e.service} label="Serviciu dorit">
+            <select {...p("service")}><option value="">Alegeți...</option>{SVC_OPTS.map(o=><option key={o}>{o}</option>)}</select>
+          </F>
+          <F id="msg" err={e.msg} label="Mesaj"><textarea {...p("msg")} rows="4" style={{resize:"vertical"}}/></F>
+          <div className="flex flex-wrap items-center gap-5"><button type="submit" className="btn btn-gold">Verifică datele <Icon n="arrow" s={16}/></button><span className="muted" style={{fontSize:".8rem"}}>* Câmpuri obligatorii</span></div>
+          {ok && <p role="status" style={{marginTop:24,border:"1px solid var(--gold)",padding:"14px 18px",color:"var(--white)",fontSize:".9rem",lineHeight:1.6}}>Datele sunt valide, însă <strong>mesajul NU a fost trimis</strong>: formularul nu este încă conectat la un backend.</p>}
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer(){
+  return (
+    <footer style={{borderTop:"1px solid var(--line)",padding:"72px 0 40px"}}>
+      <div className="wrap">
+        <div className="grid md:grid-cols-4 gap-12">
+          <div className="md:col-span-2"><Logo/><p className="muted" style={{maxWidth:340,marginTop:20,lineHeight:1.7,fontSize:".9rem"}}>Web design și soluții digitale pentru afaceri locale din România.</p></div>
+          <div><p className="eyebrow">Navigare</p>{LINKS.map(([l,id])=><a key={id} href={"#"+id} className="block muted" style={{textDecoration:"none",padding:"5px 0",fontSize:".9rem"}}>{l}</a>)}</div>
+          <div><p className="eyebrow">Contact</p>
+            {["[adresă e-mail]","[număr de telefon]","[link WhatsApp]","[oraș, România]"].map(t=><p key={t} className="muted" style={{margin:"5px 0",fontSize:".9rem"}}>{t}</p>)}
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-between gap-4" style={{borderTop:"1px solid #1c1c1c",marginTop:56,paddingTop:24,fontSize:".78rem",color:"var(--muted)"}}>
+          <span>© 2026 DIGITAL FLOW. Toate drepturile rezervate.</span>
+          <span>Proiectele din portofoliu sunt demonstrative.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function App(){
+  useReveal();
+  useEffect(()=>{let r=0;const f=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const y=window.scrollY,m=document.documentElement.scrollHeight-window.innerHeight,s=document.documentElement.style;s.setProperty('--sy',y);s.setProperty('--p',m>0?y/m:0);});};f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f);},[]);
+  return (<><Nav/><main><Hero/><Services/><Portfolio/><Pricing/><About/><Contact/></main><Footer/></>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
